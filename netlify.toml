@@ -1,17 +1,11 @@
 # Netlify: builds the React admin and forwards /api and /uploads to the backend (hosted separately, see README).
 # Backend: https://dairy-delivery-api.onrender.com
 [build]
-  command = "npm run build"
+  command = "VITE_BASE=/ npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
-
-# The panel is built for the path /admin/, so the site root sends you there.
-[[redirects]]
-  from = "/"
-  to = "/admin/"
-  status = 302
 
 [[redirects]]
   from = "/api/*"
@@ -25,8 +19,9 @@
   status = 200
   force = true
 
-# Single-page app: any other /admin/... path loads index.html.
+# The panel lives at the site root on Netlify (it uses #/ routes, so no other fallback is needed).
+# Old /admin/ links still work.
 [[redirects]]
   from = "/admin/*"
-  to = "/admin/index.html"
-  status = 200
+  to = "/:splat"
+  status = 302

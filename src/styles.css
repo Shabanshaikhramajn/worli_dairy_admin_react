@@ -136,9 +136,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 .login-hero { position: relative; overflow: hidden; background: var(--grad); color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
 .login-hero h2 { font-size: 2.6rem; line-height: 1.1; letter-spacing: -.03em; max-width: 12ch; }
 .login-hero p { font-size: 1.1rem; max-width: 34ch; opacity: .9; margin: 0; }
-.blob { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .13); animation: drift 10s ease-in-out infinite; }
+.blob { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .13); pointer-events: none; }
 .blob.a { width: 380px; height: 380px; right: -120px; top: -100px; } .blob.b { width: 240px; height: 240px; left: -60px; bottom: -70px; animation-delay: -4s; } .blob.c { width: 120px; height: 120px; right: 22%; bottom: 14%; animation-delay: -7s; }
-.bottle { position: absolute; right: 12%; top: 38%; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 22px 30px rgba(10, 20, 80, .35)); }
+.bottle { position: absolute; right: 12%; top: 38%; filter: drop-shadow(0 22px 30px rgba(10, 20, 80, .35)); }
 .login-side { display: grid; place-items: center; padding: 24px; position: relative; }
 .login-side .prefs { position: absolute; top: 20px; right: 20px; }
 .login-card { width: min(420px, 100%); display: flex; flex-direction: column; gap: 16px; animation: pop .6s var(--ease) both; }
